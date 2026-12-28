@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Booking — Smart Local Tourism Business Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="portalNavbar"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Online Booking</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Online Booking System</h1>
+      <p class="mb-0 opacity-90">Reserve hotels, tour guides, restaurants, transportation, travel packages, or attraction visit passes with instant confirmation.</p>
+    </div>
+  </section>
+
+  <main class="container py-5">
+    <div id="bookingAuthAlert"></div>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <div class="bg-white rounded-4 border shadow-sm p-4">
+          <h4 class="mb-4"><i class="bi bi-calendar2-check text-success me-2"></i>Booking Details</h4>
+          <form id="bookingForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-5">
+                <label class="form-label small fw-bold">Booking Type *</label>
+                <select id="bookingType" class="form-select">
+                  <option value="business">Local Business / Service</option>
+                  <option value="place">Tourist Place Visit Pass</option>
+                </select>
+              </div>
+              <div class="col-md-7">
+                <label class="form-label small fw-bold">Select Hotel / Service / Place *</label>
+                <select id="bookingItem" class="form-select" required></select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Booking Date *</label>
+                <input type="date" id="bookingDate" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Preferred Time *</label>
+                <select id="bookingTime" class="form-select" required>
+                  <option value="06:00">06:00 AM (Sunrise / Early)</option>
+                  <option value="09:00">09:00 AM (Morning)</option>
+                  <option value="11:00">11:00 AM (Late Morning)</option>
+                  <option value="13:00">01:00 PM (Check-in / Afternoon)</option>
+                  <option value="14:00" selected>02:00 PM (Standard Check-in)</option>
+                  <option value="16:30">04:30 PM (Sunset Slot)</option>
+                  <option value="19:30">07:30 PM (Evening / Dinner)</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Number of Visitors / Guests *</label>
+                <input type="number" id="bookingVisitors" class="form-control" min="1" max="30" value="2" required>
+              </div>
+              <div class="col-md-6" id="unitsFieldWrap">
+                <label class="form-label small fw-bold" id="unitsLabel">Nights / Days / Units</label>
+                <input type="number" id="bookingUnits" class="form-control" min="1" max="30" value="1" required>
+              </div>
+
+              <div class="col-12"><hr class="my-1"><h6 class="text-primary mb-0">Guest Contact Information</h6></div>
+
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Full Name *</label>
+                <input type="text" id="guestName" class="form-control" placeholder="Your full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Phone Number *</label>
+                <input type="tel" id="guestPhone" class="form-control" placeholder="+91 98450 00000" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold">Email Address *</label>
+                <input type="email" id="guestEmail" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold">Special Requests (Optional)</label>
+                <textarea id="specialRequests" class="form-control" rows="2" placeholder="Dietary preferences, room view, pickup location..."></textarea>
+              </div>
+
+              <div class="col-12 d-grid pt-2">
+                <button type="submit" class="btn btn-brand btn-lg" id="confirmBookingBtn">
+                  <i class="bi bi-check-circle me-2"></i>Confirm Online Booking
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Live Price Summary -->
+      <div class="col-lg-5">
+        <div class="bg-white rounded-4 border shadow-sm overflow-hidden sticky-top" style="top:92px;">
+          <img id="summaryImg" src="assets/images/place-alleppey.jpg" alt="Selected Service"
+               class="w-100" style="height:210px;object-fit:cover;">
+          <div class="p-4">
+            <span class="badge rounded-pill bg-success bg-opacity-10 text-success mb-2" id="summaryCategory">Hotels &amp; Resorts</span>
+            <h5 id="summaryName" class="mb-1">Loading selection...</h5>
+            <p class="small text-muted mb-3" id="summaryLocation"></p>
+
+            <div class="bg-light rounded-3 p-3 small mb-3">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Base Rate</span>
+                <span class="fw-semibold" id="summaryRate">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted" id="summaryCalcLabel">Subtotal</span>
+                <span class="fw-semibold" id="summarySubtotal">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Taxes &amp; Service Fee (12%)</span>
+                <span class="fw-semibold" id="summaryTax">₹0</span>
+              </div>
+              <hr class="my-2">
+              <div class="d-flex justify-content-between fs-6 fw-bold">
+                <span>Total Payable</span>
+                <span class="text-success" id="summaryTotal">₹0</span>
+              </div>
+            </div>
+            <div class="small text-muted">
+              <i class="bi bi-shield-check text-success me-1"></i>Instant booking reference generated immediately. Free cancellation anytime from your Profile.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="bookingSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-body p-4 text-center">
+          <div class="stat-icon mx-auto mb-3 bg-success bg-opacity-10 text-success" style="width:68px;height:68px;font-size:2rem;">
+            <i class="bi bi-patch-check-fill"></i>
+          </div>
+          <h4 class="fw-bold mb-1">Booking Confirmed!</h4>
+          <p class="text-muted small mb-3">Your reservation has been saved to your booking history.</p>
+          <div class="bg-soft-gradient border rounded-3 p-3 text-start small mb-4" id="bookingReceiptBody"></div>
+          <div class="d-flex gap-2 justify-content-center">
+            <a href="profile.html#bookings" class="btn btn-brand">View Booking History</a>
+            <button type="button" class="btn btn-outline-brand" data-bs-dismiss="modal">Book Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="portalFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>

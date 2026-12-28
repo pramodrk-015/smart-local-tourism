@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Smart Local Tourism Business Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="portalNavbar"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Contact &amp; Traveler Support</h1>
+      <p class="mb-0 opacity-90">Have a question about bookings, destinations, or listing your local business? We’re here to help.</p>
+    </div>
+  </section>
+
+  <main class="container py-5">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="stat-strip-card text-start p-4">
+          <div class="stat-icon"><i class="bi bi-telephone-fill"></i></div>
+          <h6 class="fw-bold mb-1">Call Our Support Desk</h6>
+          <p class="small text-muted mb-1">+91 484 235 4400</p>
+          <p class="small text-muted mb-0">Mon – Sun: 8:00 AM – 9:00 PM IST</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-strip-card text-start p-4">
+          <div class="stat-icon"><i class="bi bi-envelope-fill text-primary"></i></div>
+          <h6 class="fw-bold mb-1">Email Inquiries</h6>
+          <p class="small text-muted mb-1">support@smarttourism.in</p>
+          <p class="small text-muted mb-0">partners@smarttourism.in</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-strip-card text-start p-4">
+          <div class="stat-icon"><i class="bi bi-geo-alt-fill text-success"></i></div>
+          <h6 class="fw-bold mb-1">Regional Tourism Hub</h6>
+          <p class="small text-muted mb-1">Marine Drive Walkway, Ernakulam</p>
+          <p class="small text-muted mb-0">Kochi, Kerala 682031, India</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-stretch mb-5">
+      <div class="col-lg-6">
+        <div class="bg-white rounded-4 border shadow-sm p-4 h-100">
+          <h4 class="mb-1">Send Us a Message</h4>
+          <p class="small text-muted mb-4">Our team typically replies within 24 hours.</p>
+          <div id="contactSuccess" class="alert alert-success d-none rounded-3 small"></div>
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Your Name *</label>
+                <input type="text" id="contactName" class="form-control" placeholder="Full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Email Address *</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Phone Number</label>
+                <input type="tel" id="contactPhone" class="form-control" placeholder="+91 98450 00000">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Subject *</label>
+                <select id="contactSubject" class="form-select" required>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Booking Assistance">Booking Assistance</option>
+                  <option value="Business Listing Inquiry">Business Listing Inquiry</option>
+                  <option value="Feedback & Suggestions">Feedback &amp; Suggestions</option>
+                  <option value="Group Tour Planning">Group Tour Planning</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold">Message *</label>
+                <textarea id="contactMessage" class="form-control" rows="4" placeholder="How can we help with your trip or business listing?" required minlength="10"></textarea>
+              </div>
+              <div class="col-12 d-grid">
+                <button type="submit" class="btn btn-brand py-2">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="bg-white rounded-4 border shadow-sm p-4 h-100 d-flex flex-column">
+          <h4 class="mb-1"><i class="bi bi-map-fill text-primary me-2"></i>Visit Our Office</h4>
+          <p class="small text-muted mb-3">Marine Drive Tourism Hub, Kochi — right beside the waterfront promenade.</p>
+          <div class="map-frame-wrap flex-grow-1">
+            <iframe
+              title="Tourism Hub Office Location"
+              loading="lazy"
+              style="height:100%;min-height:330px;"
+              src="https://maps.google.com/maps?q=Marine%20Drive,Kochi,Kerala&z=14&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQs Accordion -->
+    <section class="bg-white rounded-4 border shadow-sm p-4 p-md-5">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow"><i class="bi bi-question-circle-fill"></i> FAQs</span>
+        <h3 class="mb-1">Frequently Asked Questions</h3>
+        <p class="small text-muted mb-0">Quick answers about bookings, cancellations, local listings, and portal features.</p>
+      </div>
+      <div class="accordion accordion-flush mx-auto" style="max-width:860px;" id="faqAccordion"></div>
+    </section>
+  </main>
+
+  <div id="portalFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>

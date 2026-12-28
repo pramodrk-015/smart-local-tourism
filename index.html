@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Local Tourism Business Portal — Discover, Explore & Book</title>
+  <meta name="description" content="Connect with local tourist attractions, eco-resorts, restaurants, travel guides, transport services, and handicraft shops.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="portalNavbar"></div>
+
+  <!-- HERO SECTION -->
+  <header class="hero-section">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-8 fade-up">
+          <div class="hero-badge">
+            <i class="bi bi-stars text-warning"></i>
+            Smart Local Tourism Business Portal · Kochi, Munnar, Alleppey &amp; Athirappilly
+          </div>
+          <h1 class="hero-title mb-3">
+            Discover Authentic Places &amp; Support Local Businesses
+          </h1>
+          <p class="hero-subtitle mb-4">
+            Your smart companion to explore breathtaking destinations, find verified hotels, restaurants, local tour guides, transport, and artisan shops — and book instantly online.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="places.html" class="btn btn-brand btn-lg px-4">
+              <i class="bi bi-compass me-2"></i>Explore Now
+            </a>
+            <a href="booking.html" class="btn btn-glass btn-lg px-4">
+              <i class="bi bi-calendar-check me-2"></i>Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING SMART SEARCH BAR -->
+  <div class="container">
+    <div class="hero-search-card fade-up delay-1">
+      <form id="homeSearchForm" class="row g-2 align-items-center">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-success"><i class="bi bi-search"></i></span>
+            <input type="text" id="homeSearchQuery" class="form-control border-start-0"
+                   placeholder="Search destinations, hotels, cafes, guides...">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select id="homeSearchScope" class="form-select">
+            <option value="places">Tourist Destinations</option>
+            <option value="Hotels & Resorts">Hotels &amp; Resorts</option>
+            <option value="Restaurants & Cafes">Restaurants &amp; Cafes</option>
+            <option value="Travel Agencies">Travel Agencies</option>
+            <option value="Local Tour Guides">Local Tour Guides</option>
+            <option value="Transportation Services">Transportation Services</option>
+            <option value="Handicraft & Souvenir Shops">Handicraft &amp; Souvenir Shops</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="homeSearchArea" class="form-select">
+            <option value="All">All Regions</option>
+            <option value="Kochi">Kochi</option>
+            <option value="Munnar">Munnar</option>
+            <option value="Alleppey">Alleppey</option>
+            <option value="Athirappilly">Athirappilly</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-brand py-2">
+            <i class="bi bi-arrow-right-circle me-1"></i>Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUICK STATS STRIP -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-3" id="homeStatsStrip">
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card">
+            <div class="stat-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <h3 class="mb-0 text-gradient" id="statPlaces">10+</h3>
+            <div class="small text-muted fw-semibold">Tourist Destinations</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card">
+            <div class="stat-icon"><i class="bi bi-shop"></i></div>
+            <h3 class="mb-0 text-gradient" id="statBusinesses">16+</h3>
+            <div class="small text-muted fw-semibold">Local Businesses</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card">
+            <div class="stat-icon"><i class="bi bi-star-fill text-warning"></i></div>
+            <h3 class="mb-0 text-gradient" id="statRating">4.9</h3>
+            <div class="small text-muted fw-semibold">Average Guest Rating</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card">
+            <div class="stat-icon"><i class="bi bi-calendar2-check-fill text-primary"></i></div>
+            <h3 class="mb-0 text-gradient" id="statBookings">6+</h3>
+            <div class="small text-muted fw-semibold">Bookings Completed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE BUSINESS CATEGORIES -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center max-w-2xl mx-auto mb-4">
+        <span class="section-eyebrow"><i class="bi bi-grid-fill"></i> Local Business Directory</span>
+        <h2 class="mb-2">Everything You Need in One Portal</h2>
+        <p class="text-muted">Browse verified local tourism services designed to make every journey smooth and memorable.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="businesses.html?category=Hotels%20%26%20Resorts" class="cat-tile">
+            <div class="cat-tile-icon"><i class="bi bi-building-check"></i></div>
+            <h6 class="mb-1">Hotels &amp; Resorts</h6>
+            <span class="small text-muted">Eco-stays &amp; villas</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="businesses.html?category=Restaurants%20%26%20Cafes" class="cat-tile">
+            <div class="cat-tile-icon"><i class="bi bi-cup-hot"></i></div>
+            <h6 class="mb-1">Restaurants &amp; Cafes</h6>
+            <span class="small text-muted">Local flavors &amp; brews</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="businesses.html?category=Travel%20Agencies" class="cat-tile">
+            <div class="cat-tile-icon"><i class="bi bi-compass"></i></div>
+            <h6 class="mb-1">Travel Agencies</h6>
+            <span class="small text-muted">Curated packages</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="businesses.html?category=Local%20Tour%20Guides" class="cat-tile">
+            <div class="cat-tile-icon"><i class="bi bi-person-badge"></i></div>
+            <h6 class="mb-1">Local Tour Guides</h6>
+            <span class="small text-muted">Certified experts</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="businesses.html?category=Transportation%20Services" class="cat-tile">
+            <div class="cat-tile-icon"><i class="bi bi-car-front"></i></div>
+            <h6 class="mb-1">Transportation</h6>
+            <span class="small text-muted">Cabs, SUVs &amp; rentals</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <a href="businesses.html?category=Handicraft%20%26%20Souvenir%20Shops" class="cat-tile">
+            <div class="cat-tile-icon"><i class="bi bi-bag-heart"></i></div>
+            <h6 class="mb-1">Handicraft Shops</h6>
+            <span class="small text-muted">Artisan souvenirs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED TOURIST DESTINATIONS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="section-eyebrow"><i class="bi bi-gem"></i> Featured Destinations</span>
+          <h2 class="mb-1">Popular Tourist Places</h2>
+          <p class="text-muted mb-0">Handpicked natural wonders, serene backwaters, heritage quarters, and misty hill stations.</p>
+        </div>
+        <a href="places.html" class="btn btn-outline-brand">View All Places <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="featuredPlacesGrid"></div>
+    </div>
+  </section>
+
+  <!-- POPULAR LOCAL BUSINESSES -->
+  <section class="py-5 bg-soft-gradient border-top border-bottom">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="section-eyebrow"><i class="bi bi-award-fill"></i> Smart Recommendations</span>
+          <h2 class="mb-1">Top-Rated Local Businesses</h2>
+          <p class="text-muted mb-0">Highly reviewed eco-resorts, dining spots, guides, transport, and craft shops loved by tourists.</p>
+        </div>
+        <a href="businesses.html" class="btn btn-outline-brand">Browse Directory <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="popularBusinessesGrid"></div>
+    </div>
+  </section>
+
+  <!-- RECENT TRAVELER REVIEWS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow"><i class="bi bi-chat-heart-fill"></i> Traveler Feedback</span>
+        <h2 class="mb-2">What Tourists Say</h2>
+        <p class="text-muted">Verified ratings and honest stories from travelers who explored through our portal.</p>
+      </div>
+      <div class="row g-4" id="homeReviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE REGIONAL MAP -->
+  <section class="py-4">
+    <div class="container">
+      <div class="row g-4 align-items-center bg-white rounded-4 border shadow-sm p-3 p-md-4">
+        <div class="col-lg-5">
+          <span class="section-eyebrow"><i class="bi bi-map-fill"></i> Google Maps Powered</span>
+          <h3 class="mb-2">Explore Nearby Places &amp; Services</h3>
+          <p class="text-muted mb-3">
+            Every attraction and local business listing includes exact GPS coordinates, interactive Google Maps preview, and automatic nearby recommendations sorted by distance.
+          </p>
+          <ul class="list-unstyled small mb-4">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Kochi heritage, cafes, transport &amp; handicraft hub</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Munnar tea estates, lakes &amp; trekking guides</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Alleppey houseboats, villas &amp; Marari beach</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Athirappilly &amp; Vazhachal rainforest waterfalls</li>
+          </ul>
+          <a href="places.html#mapSection" class="btn btn-brand">Open Destination Map <i class="bi bi-geo-alt ms-1"></i></a>
+        </div>
+        <div class="col-lg-7">
+          <div class="map-frame-wrap">
+            <iframe
+              title="Kerala Tourism Region Map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Kochi,Munnar,Alappuzha,Kerala&z=9&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="py-5">
+    <div class="container">
+      <div class="cta-band text-center text-lg-start">
+        <div class="row align-items-center g-4 position-relative">
+          <div class="col-lg-8">
+            <h2 class="mb-2">Ready to Plan Your Unforgettable Local Trip?</h2>
+            <p class="mb-0 opacity-90">
+              Create your free tourist account to book stays and tours online, manage reservations, and leave reviews for local businesses.
+            </p>
+          </div>
+          <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end justify-content-center gap-2">
+            <a href="register.html" class="btn btn-light text-success fw-bold rounded-pill px-4 py-2">Get Started Free</a>
+            <a href="booking.html" class="btn btn-glass px-4 py-2">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="portalFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
